@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1072,6 +1072,34 @@
     
   
     Sessy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/batteries/indevolt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indevolt
   
 
     
@@ -3050,6 +3078,7 @@
 <li><strong>Does not do:</strong> run more than one battery per automation, or keep control after it exits — every exit attempts to write 0 W in both directions, restore the normal SOC maximum, and release Battery Manual Mode.</li>
 </ul>
 <p>Create one automation per battery. <strong>Battery Manual Mode</strong> is the ownership boundary: while a run is active, Omnibattery's automatic controller and other manual automations cannot write competing setpoints to that battery. Turn the request <code>input_boolean</code> ON to start or resume after a restart, and OFF to cancel.</p>
+<p>The blueprint balances cells; it does not correct a drifted SOC. If a run reaches the top voltage at a mid SOC, see <a href="../../troubleshooting/#soc-drift">Battery is full while SOC reads much lower</a>.</p>
 <details>
 <summary>Advanced details</summary>
 <p>The blueprint validates telemetry, force-mode options, voltage ordering, and number limits before taking control, including the <code>charging_cutoff_capacity</code> number used as the maximum-SOC limit. Optional advanced entity-ID overrides remain available for installations where an entity was renamed. The <code>force_mode</code> options are named <strong>None</strong>, <strong>Charge</strong>, and <strong>Discharge</strong>; old lowercase ESPHome entities remain supported during migration.</p>
@@ -3105,6 +3134,7 @@
 <li><strong>Does not do:</strong> overwrite a later manual change or a different automation's target — it only restores the idle target when the recharge target it set is still in place.</li>
 </ul>
 <p>Configure the SOC floor, a higher SOC recovery target, charge power, and idle target. It restores the idle target when SOC reaches the recovery target or capacity protection ends.</p>
+<p>The grid target is the total import, not the charge power: the battery charges with the target minus the house load, and does not charge while the house draws more than the target. Setting it to your Peak Limit charges whatever fits under the peak. System SOC counts only batteries under automatic control, so a battery in manual mode (for example balancing) does not hold it up.</p>
 <h2 id="forward-persistent-notifications-to-telegram">Forward persistent notifications to Telegram<a class="headerlink" href="#forward-persistent-notifications-to-telegram" title="Permanent link">&para;</a></h2>
 <p><a href="https://raw.githubusercontent.com/ffunes/Omnibattery/main/blueprints/persistent_notification_to_telegram_blueprint.yaml">Import blueprint</a></p>
 <ul>
@@ -3125,6 +3155,7 @@
 <li><strong>Does not do:</strong> touch battery alarms, cell-balance messages, or manual-mode notifications — only predictive-charging notifications are dismissed.</li>
 </ul>
 <p>The notification may be visible briefly before Home Assistant executes the automation. Disable the automation at any time to receive predictive-charging notifications again.</p>
+<p>To stop these notifications at the source instead, turn off the <strong>Predictive Charging Notifications</strong> switch; see <a href="../../configuration/predictive-charging/">Predictive charging</a>.</p>
 <h2 id="solar-forecast-reserve-discharge">Solar forecast reserve discharge<a class="headerlink" href="#solar-forecast-reserve-discharge" title="Permanent link">&para;</a></h2>
 <p><a href="https://raw.githubusercontent.com/ffunes/Omnibattery/main/blueprints/solar_forecast_reserve_discharge_blueprint.yaml">Import blueprint</a></p>
 <ul>

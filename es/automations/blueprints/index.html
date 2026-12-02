@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1072,6 +1072,34 @@
     
   
     Sessy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/batteries/indevolt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indevolt
   
 
     
@@ -3050,6 +3078,7 @@
 <li><strong>No hace:</strong> ejecutar más de una batería por automatización ni mantener el control al salir; cada salida intenta escribir 0 W en ambas direcciones, restaurar el máximo de SOC normal y liberar Battery Manual Mode.</li>
 </ul>
 <p>Crea una automatización por batería. <strong>Battery Manual Mode</strong> es el límite de control: mientras una ejecución está activa, el controlador automático de Omnibattery y otras automatizaciones manuales no pueden escribir consignas que compitan en esa batería. Activa el <code>input_boolean</code> de solicitud para iniciar o reanudar tras un reinicio, y desactívalo para cancelar.</p>
+<p>El blueprint equilibra celdas; no corrige un SOC desviado. Si una ejecución llega a la tensión superior con un SOC medio, consulta <a href="../../troubleshooting/#soc-drift">La batería está llena y el SOC marca mucho menos</a>.</p>
 <details>
 <summary>Detalles avanzados</summary>
 <p>El blueprint valida la telemetría, las opciones de modo forzado, el orden de tensiones y los límites de los números antes de tomar el control, incluido el número <code>charging_cutoff_capacity</code> usado como límite máximo de SOC. Las sustituciones opcionales avanzadas de ID de entidad siguen disponibles para instalaciones donde se haya cambiado el nombre de una entidad. Las opciones de <code>force_mode</code> se llaman <strong>None</strong>, <strong>Charge</strong> y <strong>Discharge</strong>; las entidades ESPHome antiguas en minúsculas siguen siendo compatibles durante la migración.</p>
@@ -3105,6 +3134,7 @@
 <li><strong>No hace:</strong> sobrescribir un cambio manual posterior ni el objetivo de otra automatización; solo restaura el objetivo en reposo cuando el objetivo de recarga que estableció sigue aplicado.</li>
 </ul>
 <p>Configura el suelo de SOC, un objetivo de recuperación de SOC más alto, la potencia de carga y el objetivo en reposo. Restaura el objetivo en reposo cuando el SOC alcanza el objetivo de recuperación o termina la protección de capacidad.</p>
+<p>El objetivo de red es la importación total, no la potencia de carga: la batería carga con el objetivo menos el consumo de la casa, y no carga mientras la casa consume más que el objetivo. Si lo igualas a tu Peak Limit, carga todo lo que cabe bajo el pico. El SOC del sistema solo cuenta las baterías bajo control automático, así que una batería en modo manual (por ejemplo, equilibrando celdas) no lo mantiene alto.</p>
 <h2 id="reenviar-notificaciones-persistentes-a-telegram">Reenviar notificaciones persistentes a Telegram<a class="headerlink" href="#reenviar-notificaciones-persistentes-a-telegram" title="Permanent link">&para;</a></h2>
 <p><a href="https://raw.githubusercontent.com/ffunes/Omnibattery/main/blueprints/persistent_notification_to_telegram_blueprint.yaml">Importar blueprint</a></p>
 <ul>
@@ -3125,6 +3155,7 @@
 <li><strong>No hace:</strong> tocar alarmas de batería, mensajes de equilibrio de celdas o notificaciones de modo manual; solo se descartan notificaciones de carga predictiva.</li>
 </ul>
 <p>La notificación puede ser visible brevemente antes de que Home Assistant ejecute la automatización. Desactiva la automatización en cualquier momento para volver a recibir notificaciones de carga predictiva.</p>
+<p>Para evitarlas directamente en el origen, desactiva el interruptor <strong>Notificaciones de Carga Predictiva</strong>; consulta <a href="../../configuration/predictive-charging/">Carga predictiva</a>.</p>
 <h2 id="reserva-de-descarga-segun-prevision-solar">Reserva de descarga según previsión solar<a class="headerlink" href="#reserva-de-descarga-segun-prevision-solar" title="Permanent link">&para;</a></h2>
 <p><a href="https://raw.githubusercontent.com/ffunes/Omnibattery/main/blueprints/solar_forecast_reserve_discharge_blueprint.yaml">Importar blueprint</a></p>
 <ul>
