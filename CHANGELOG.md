@@ -19,6 +19,7 @@
 ### Changed
 
 - **Faster startup with several batteries** (#560): batteries on different hosts now connect and configure in parallel instead of one after another; batteries sharing a gateway still go in turn. Thanks to @sphings79.
+- **Guaranteed Minimum SOC can now be set up to 100%** (was 90%), so it can request a full charge instead of stopping just short of full. Each battery's charge ceiling (max SOC) still caps the target.
 - **Solar safety margin slider now scales to total battery capacity** instead of stopping at a fixed 20 kWh, so it can be set up to the full configured capacity.
 - **Docs: driver guide lists every file a new battery driver touches**, plus the brand branches in shared code that should become capabilities.
 

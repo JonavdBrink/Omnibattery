@@ -1278,7 +1278,7 @@ CONFIG_NUMBER_DEFINITIONS = [
         "key": CONF_PREDICTIVE_MIN_SOC_FLOOR,
         "name": "Guaranteed Minimum SOC",
         "min": 20.0,
-        "max": 90.0,
+        "max": 100.0,
         "step": 5.0,
         "unit": "%",
         "default": DEFAULT_PREDICTIVE_MIN_SOC_FLOOR,
